@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever With You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#ff4e8b,#ff758c,#ff1e6f,#ff99ac);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+color:white;
+text-align:center;
+overflow:hidden;
+padding:20px;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+/* ===== BIG HEART ===== */
+.heart-wrapper{
+width:380px;
+max-width:90%;
+animation:beat 1.5s infinite;
+filter:drop-shadow(0 0 25px #ff1e6f);
+margin-bottom:30px;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+svg{
+width:100%;
+}
+
+/* ===== TITLE ===== */
+h1{
+font-family:'Great Vibes',cursive;
+font-size:50px;
+margin-bottom:15px;
+text-shadow:0 0 15px white;
+}
+
+/* ===== QUOTE ===== */
+.quote{
+max-width:600px;
+font-size:18px;
+line-height:1.7;
+margin-bottom:40px;
+}
+
+/* ===== FLOATING BACKGROUND HEARTS ===== */
+.floating{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+color:white;
+animation:floatUp 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+/* ===== MUSIC BUTTON ===== */
+.music-btn{
+position:fixed;
+bottom:30px;
+right:30px;
+width:70px;
+height:70px;
+background:white;
+color:#ff1e6f;
+font-size:30px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+cursor:pointer;
+box-shadow:0 0 20px white;
+z-index:999;
+transition:0.3s;
+}
+
+/* Heart beat animation when playing */
+.music-btn.playing{
+animation:musicBeat 0.8s infinite;
+}
+
+@keyframes musicBeat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* Responsive */
+@media(max-width:600px){
+h1{font-size:35px;}
+.quote{font-size:15px;}
+.music-btn{
+width:55px;
+height:55px;
+font-size:22px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BIG HEART IMAGE -->
+<div class="heart-wrapper">
+<svg viewBox="0 0 512 512">
+<defs>
+<clipPath id="heartClip">
+<path d="M256 464
+C 80 320 0 240 0 144
+C 0 64 64 0 144 0
+C 200 0 256 48 256 48
+C 256 48 312 0 368 0
+C 448 0 512 64 512 144
+C 512 240 432 320 256 464 Z"/>
+</clipPath>
+</defs>
+
+<image href="vick.jpeg"
+       width="512"
+       height="512"
+       clip-path="url(#heartClip)"
+       preserveAspectRatio="xMidYMid slice"/>
+</svg>
+</div>
+
+<h1>Forever With You ❤️</h1>
+
+<div class="quote">
+On this special day, I just want to tell you —  
+You are my happiness, my strength, and my forever.  
+Every moment with you feels magical.  
+I promise to love you today, tomorrow, and always ❤️
+</div>
+
+<!-- MUSIC BUTTON -->
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let music = document.getElementById("bgMusic");
+let btn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+if(music.paused){
+music.play();
+btn.classList.add("playing");   // start beat animation
+}else{
+music.pause();
+btn.classList.remove("playing"); // stop beat animation
+}
+}
+
+/* Floating Hearts Background */
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="floating";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
